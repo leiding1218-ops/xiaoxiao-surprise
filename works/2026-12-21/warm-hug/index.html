@@ -13,7 +13,7 @@ main{width:min(100%,520px);margin:auto;padding:20px 16px max(24px,env(safe-area-
 header{padding:16px 8px 20px;text-align:center}.date{font:12px/1.5 Georgia,serif;letter-spacing:2.5px;color:var(--soft)}
 h1{font:400 clamp(28px,8vw,38px)/1.4 Georgia,"Songti SC","STSong",serif;margin:12px 0 8px;letter-spacing:.5px}header p{font-size:14px;color:var(--soft);margin:0;line-height:1.8}
 .scene{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:#d7b08a;box-shadow:0 16px 38px #916f4933;aspect-ratio:3/2}
-.scene img{width:100%;height:100%;display:block;object-fit:cover;animation:breathing 13s ease-in-out infinite alternate}
+.scene img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .75s ease;animation:breathing 13s ease-in-out infinite alternate}.scene img.active{opacity:1}
 .scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#f4d6a22a,transparent 35%,#41221835);z-index:1}
 .glow{position:absolute;width:155px;height:155px;border-radius:50%;background:#ffeeae;filter:blur(40px);opacity:.55;z-index:2;top:-60px;right:-42px;animation:glow 6s ease-in-out infinite alternate;pointer-events:none}
 .spark{position:absolute;z-index:2;pointer-events:none;color:#fff6d9;font-size:18px;text-shadow:0 0 13px #ffd48c;animation:float 7s ease-in-out infinite;will-change:transform,opacity}
@@ -41,9 +41,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #ae6764;outline-offset:3p
 <body><main>
 <header><div class="date">2026.12.21 · A WARM HUG</div><h1>老婆<br>想给你一个暖暖的拥抱</h1><p>有些惦记 想隔着距离也送到你身边</p></header>
 <div class="scene" id="scene">
-<img src="../../../assets/be-with-you-charcoal-20261218.jpg" alt="温暖的家里 两个人轻轻相拥" width="1536" height="1024">
+<img class="active" src="../../../assets/warm-hug-window-20261221.jpg" alt="晨光窗边 两个人温柔相拥" width="1200" height="800" aria-hidden="false">
+<img class="" src="../../../assets/warm-hug-tea-20261221.jpg" alt="温暖的家里 老公递给老婆一杯热茶" width="1200" height="800" aria-hidden="true">
+<img class="" src="../../../assets/warm-hug-walk-20261221.jpg" alt="晴朗的海边 两个人牵着手散步" width="1200" height="800" aria-hidden="true">
 <div class="glow" aria-hidden="true"></div><span class="spark" aria-hidden="true">✧</span><span class="spark" aria-hidden="true">♡</span><span class="spark" aria-hidden="true">✧</span><span class="spark" aria-hidden="true">♡</span><span class="heartburst" aria-hidden="true">♡</span>
-</div><p class="label">真想这一刻就在你身边</p>
+</div><p class="label" id="sceneLabel">真想这一刻就在你身边</p>
 <section class="letter" id="letter" aria-live="polite"><div class="chapter" id="chapter">给老婆的拥抱</div><h2 id="heading">老婆 我想抱抱你</h2><p id="words">要是现在能在你身边
 想先轻轻抱抱你
 陪你坐一会儿 说说话
@@ -64,7 +66,7 @@ var notes=[
 {chapter:"我们还有很多以后",title:"我还想陪你走很远",words:"想牵着你的手去看风景\n想和你一起吃饭 散步 聊天\n想陪你过很多平平常常的日子\n所以老婆 好好照顾自己\n你健康开心 就是我最想看到的"}
 ],n=0,running=false,elapsed=0,timer=null,dwell=9000;
 var tabs=document.querySelectorAll("[data-step]"),scene=document.getElementById("scene"),letter=document.getElementById("letter"),next=document.getElementById("next"),play=document.getElementById("playStory"),progress=document.getElementById("progress"),a=document.getElementById("audio"),sound=document.getElementById("sound"),status=document.getElementById("soundStatus");
-function show(k){n=k;elapsed=0;progress.style.width="0%";document.getElementById("chapter").textContent=notes[n].chapter;document.getElementById("heading").textContent=notes[n].title;document.getElementById("words").textContent=notes[n].words;for(var j=0;j<tabs.length;j++)tabs[j].setAttribute("aria-pressed",String(j===n));letter.classList.remove("enter");scene.classList.remove("burst");void letter.offsetWidth;letter.classList.add("enter");scene.classList.add("burst");next.textContent=n===2?"再读一遍 ♡":"下一段 ♡"}
+var photos=scene.querySelectorAll("img"),captions=["真想这一刻就在你身边","如果我在身边 想给你倒一杯热茶","想牵着你的手去看好多风景"];function show(k){n=k;for(var i=0;i<photos.length;i++){photos[i].classList.toggle("active",i===n);photos[i].setAttribute("aria-hidden",String(i!==n))}document.getElementById("sceneLabel").textContent=captions[n];elapsed=0;progress.style.width="0%";document.getElementById("chapter").textContent=notes[n].chapter;document.getElementById("heading").textContent=notes[n].title;document.getElementById("words").textContent=notes[n].words;for(var j=0;j<tabs.length;j++)tabs[j].setAttribute("aria-pressed",String(j===n));letter.classList.remove("enter");scene.classList.remove("burst");void letter.offsetWidth;letter.classList.add("enter");scene.classList.add("burst");next.textContent=n===2?"再读一遍 ♡":"下一段 ♡"}
 function stop(){running=false;clearInterval(timer);timer=null;play.textContent="▶ 播放今日心意";play.setAttribute("aria-pressed","false")}
 function startAudio(){var p=a.play();if(p&&p.catch)p.catch(function(){status.textContent="如音乐未播放 请轻点音乐按钮"})}
 function start(){if(running){stop();a.pause();return}show(0);running=true;play.textContent="Ⅱ 暂停播放";play.setAttribute("aria-pressed","true");scene.classList.remove("still");motion.textContent="暂停画面动画";motion.setAttribute("aria-pressed","false");startAudio();timer=setInterval(function(){elapsed+=100;progress.style.width=Math.min(100,elapsed/dwell*100)+"%";if(elapsed>=dwell){if(n===2){stop();progress.style.width="100%";a.pause()}else show(n+1)}},100)}
