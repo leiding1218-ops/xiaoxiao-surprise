@@ -51,9 +51,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #ae6764;outline-offset:3p
 <div class="steps" role="group" aria-label="三段写给老婆的心里话"><button data-step="0" aria-pressed="true">想抱抱你</button><button data-step="1" aria-pressed="false">牵挂着你</button><button data-step="2" aria-pressed="false">我们的以后</button></div>
 <div class="controls"><button class="primary" id="playStory">▶ 播放今日心意</button><button id="next">下一段 ♡</button></div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-<div class="music"><span>轻柔钢琴 · 陪你听一会儿</span><button id="sound" aria-pressed="false">♫ 播放音乐</button></div>
-<p class="sound-status" id="soundStatus" aria-live="polite"></p>
-<audio id="audio" src="../../../assets/reunion-warmth-20261218.mp3" preload="metadata" loop playsinline></audio>
+<div class="music"><span>今日原创钢琴 · 隔空的拥抱</span><button id="sound" aria-pressed="false">♫ 播放音乐</button></div>
+<div class="music" role="group" aria-label="声音和画面控制"><button id="mute" aria-pressed="false">静音</button><button id="motion" aria-pressed="false">暂停画面动画</button></div><p class="sound-status" id="soundStatus" aria-live="polite">今日原创旋律与合成钢琴录音《隔空的拥抱》 · 点击后播放</p>
+<audio id="audio" src="../../../assets/warm-hug-20261221.mp3" preload="metadata" loop playsinline controls style="width:100%;height:40px"></audio>
 <footer>老婆 你平安健康 我就安心<br>老公想你 爱你<br><a href="../../../">← 返回心意合集</a></footer>
 </main>
 <script>
@@ -67,9 +67,10 @@ var tabs=document.querySelectorAll("[data-step]"),scene=document.getElementById(
 function show(k){n=k;elapsed=0;progress.style.width="0%";document.getElementById("chapter").textContent=notes[n].chapter;document.getElementById("heading").textContent=notes[n].title;document.getElementById("words").textContent=notes[n].words;for(var j=0;j<tabs.length;j++)tabs[j].setAttribute("aria-pressed",String(j===n));letter.classList.remove("enter");scene.classList.remove("burst");void letter.offsetWidth;letter.classList.add("enter");scene.classList.add("burst");next.textContent=n===2?"再读一遍 ♡":"下一段 ♡"}
 function stop(){running=false;clearInterval(timer);timer=null;play.textContent="▶ 播放今日心意";play.setAttribute("aria-pressed","false")}
 function startAudio(){var p=a.play();if(p&&p.catch)p.catch(function(){status.textContent="如音乐未播放 请轻点音乐按钮"})}
-function start(){if(running){stop();a.pause();return}show(0);running=true;play.textContent="Ⅱ 暂停播放";play.setAttribute("aria-pressed","true");scene.classList.remove("still");startAudio();timer=setInterval(function(){elapsed+=100;progress.style.width=Math.min(100,elapsed/dwell*100)+"%";if(elapsed>=dwell){if(n===2){stop();progress.style.width="100%";a.pause()}else show(n+1)}},100)}
+function start(){if(running){stop();a.pause();return}show(0);running=true;play.textContent="Ⅱ 暂停播放";play.setAttribute("aria-pressed","true");scene.classList.remove("still");motion.textContent="暂停画面动画";motion.setAttribute("aria-pressed","false");startAudio();timer=setInterval(function(){elapsed+=100;progress.style.width=Math.min(100,elapsed/dwell*100)+"%";if(elapsed>=dwell){if(n===2){stop();progress.style.width="100%";a.pause()}else show(n+1)}},100)}
 play.onclick=start;next.onclick=function(){stop();show((n+1)%notes.length)};for(var j=0;j<tabs.length;j++)tabs[j].onclick=function(){stop();show(Number(this.getAttribute("data-step")))};
-sound.onclick=function(){if(a.paused)startAudio();else a.pause()};a.addEventListener("playing",function(){sound.textContent="Ⅱ 暂停音乐";sound.setAttribute("aria-pressed","true");status.textContent=""});a.addEventListener("pause",function(){sound.textContent="♫ 播放音乐";sound.setAttribute("aria-pressed","false")});a.addEventListener("error",function(){status.textContent="音乐暂时无法加载 仍然可以阅读心意"});
-function hide(){stop();a.pause();scene.classList.add("still")}document.addEventListener("visibilitychange",function(){if(document.hidden)hide();else scene.classList.remove("still")});window.addEventListener("pagehide",hide);show(0)
+var mute=document.getElementById("mute"),motion=document.getElementById("motion");mute.onclick=function(){a.muted=!a.muted;mute.textContent=a.muted?"取消静音":"静音";mute.setAttribute("aria-pressed",String(a.muted))};motion.onclick=function(){var paused=scene.classList.toggle("still");motion.textContent=paused?"继续画面动画":"暂停画面动画";motion.setAttribute("aria-pressed",String(paused))};
+sound.onclick=function(){if(a.paused)startAudio();else a.pause()};a.addEventListener("playing",function(){sound.textContent="Ⅱ 暂停音乐";sound.setAttribute("aria-pressed","true");status.textContent="正在播放《隔空的拥抱》"});a.addEventListener("pause",function(){sound.textContent="♫ 播放音乐";sound.setAttribute("aria-pressed","false")});a.addEventListener("error",function(){status.textContent="音乐暂时无法加载 仍然可以阅读心意"});
+function hide(){stop();a.pause();scene.classList.add("still");motion.textContent="继续画面动画";motion.setAttribute("aria-pressed","true")}document.addEventListener("visibilitychange",function(){if(document.hidden)hide();});window.addEventListener("pagehide",hide);show(0)
 })();
 </script></body></html>
