@@ -43,7 +43,7 @@ footer a{color:#8c2b42;text-decoration:none;display:inline-flex;min-height:44px;
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.035)}}@keyframes fall{to{transform:translate(25px,560px);opacity:.08}}@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1}100%{opacity:0;transform:translateY(-280px) rotate(14deg) scale(1.35)}}
 .paused .hero img,.paused .flake{animation-play-state:paused!important}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ca9871;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.float-heart{display:none}}
-</style></head>
+.music-box{margin-top:18px;padding:20px;background:#fff9ef;border:1px solid #e5cbb6;border-radius:18px}.music-row{display:flex;gap:9px}.music-row button{border:1px solid #d6b4a0;border-radius:14px;background:#f5e2d7;color:#7c3544;min-height:46px;padding:10px 12px}.music-row button:first-child{flex:1}.music-status{font-size:11px;line-height:1.8;color:#94736a;margin:12px 0 0}.music-box audio{width:100%;height:40px;margin-top:12px}.paused .float-heart{animation-play-state:paused!important}</style></head>
 <body><main>
 <header><div class="date">2026.12.26</div><h1>老婆 今天也很爱你</h1><p>圣诞的温暖还在<br>想把今天的拥抱也留给你</p></header>
 <div class="hero" id="hero"><img src="../../../assets/christmas-couple-20261226.jpg" alt="以我们的原始合照为参考，身穿圣诞装扮的两个人依偎在温暖的节日灯光里"><div class="snow" aria-hidden="true"></div><div class="photo-caption" lang="en">All my love, for you ♡</div></div>
@@ -51,7 +51,7 @@ footer a{color:#8c2b42;text-decoration:none;display:inline-flex;min-height:44px;
 <section class="letter"><h2>老婆 早安</h2><p>看着我们两个人的照片<br>就忍不住想你<br>想快点回到你身边<br>牵着你的手 一起过我们的日子</p>
 <div class="todos"><h3>老公的两个小提醒</h3><label class="task"><input type="checkbox" id="meal"><span>记得给儿子订外卖</span></label><label class="task"><input type="checkbox" id="ticket"><span>记得订刘德华演唱会的票</span></label><p class="more">期待二月陪你一起去看演唱会<br>到时候我就坐在你身边</p></div>
 <p class="signature">老婆 我爱你 ♡</p><button id="love" type="button">收下老公的拥抱 ♡</button><div id="reply" aria-live="polite"></div></section>
-<footer><button type="button" id="motion" aria-pressed="false">暂停飘雪动画</button><br>老公在悉尼 想着上海的你<br><a href="../../../">← 返回我们的小心意合集</a></footer>
+<section class="music-box" aria-label="今日轻柔配乐"><div class="music-row"><button id="playMusic" type="button">▶ 播放今日钢琴</button><button id="mute" type="button" aria-pressed="false">静音</button></div><audio id="audio" src="../../../assets/christmas-afterglow-20261226.mp3" controls loop playsinline preload="metadata"></audio><p class="music-status" id="musicStatus" role="status">原创旋律与合成钢琴录音《想你的圣诞余温》 · 点击后播放</p></section><footer><button type="button" id="motion" aria-pressed="false">暂停飘雪动画</button><br>老公在悉尼 想着上海的你<br><a href="../../../">← 返回我们的小心意合集</a></footer>
 </main>
 <script>
 (function(){
@@ -60,6 +60,6 @@ function countdown(){var n=new Date(Date.now()+8*3600000),now=Date.UTC(n.getUTCF
 document.getElementById('love').onclick=function(){document.getElementById('reply').textContent='老公也想抱抱你 等我们见面 ♡';for(var j=0;j<16;j++){var h=document.createElement('span');h.className='float-heart';h.textContent='♥';h.style.setProperty('--x',(7+Math.random()*80)+'%');h.style.setProperty('--z',(15+Math.random()*19)+'px');h.style.animationDelay=(Math.random()*.35)+'s';document.body.appendChild(h);setTimeout(function(node){node.remove()},2600,h)}}
 var motion=document.getElementById('motion');motion.onclick=function(){var paused=document.body.classList.toggle('paused');motion.textContent=paused?'继续飘雪动画':'暂停飘雪动画';motion.setAttribute('aria-pressed',String(paused))};
 ['meal','ticket'].forEach(function(id){var e=document.getElementById(id),key='xiaoxiao-20261226-'+id;try{e.checked=localStorage.getItem(key)==='1'}catch(err){}e.onchange=function(){try{localStorage.setItem(key,e.checked?'1':'0')}catch(err){}}});
-document.addEventListener('visibilitychange',countdown);
+var audio=document.getElementById('audio'),playMusic=document.getElementById('playMusic'),mute=document.getElementById('mute'),status=document.getElementById('musicStatus');playMusic.onclick=function(){if(audio.paused){var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){status.textContent='尚未开始播放，请再点一次，或使用下方播放器。'})}else audio.pause()};audio.addEventListener('playing',function(){playMusic.textContent='Ⅱ 暂停钢琴';status.textContent='正在播放《想你的圣诞余温》'});audio.addEventListener('pause',function(){playMusic.textContent='▶ 播放今日钢琴';status.textContent='音乐已暂停'});audio.addEventListener('error',function(){status.textContent='音乐暂未加载成功，可以刷新后重试。'});mute.onclick=function(){audio.muted=!audio.muted;mute.textContent=audio.muted?'取消静音':'静音';mute.setAttribute('aria-pressed',String(audio.muted))};function pauseAll(){audio.pause();document.body.classList.add('paused');motion.textContent='继续飘雪动画';motion.setAttribute('aria-pressed','true')}document.addEventListener('visibilitychange',function(){countdown();if(document.hidden)pauseAll()});window.addEventListener('pagehide',pauseAll);
 })();
 </script></body></html>
