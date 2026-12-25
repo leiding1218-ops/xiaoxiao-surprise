@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#671b30">
+<title>老婆，今天也很爱你 · 晓晓的小心意</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--wine:#831e38;--ink:#51282e;--cream:#fff8ed;--gold:#c29a61;--muted:#94736a}
+body{margin:0;background:#f7eae1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px max(32px,env(safe-area-inset-bottom))}
+header{text-align:center;padding:12px 0 21px}
+.date{font-size:11px;letter-spacing:3px;color:#92716b}
+h1{font:400 32px/1.35 "Songti SC",Georgia,serif;margin:13px 0 9px;color:#7b2338}
+header p{font-size:14px;color:#88695f;margin:0;line-height:1.8}
+.hero{position:relative;overflow:hidden;border-radius:24px;background:#451827;isolation:isolate;box-shadow:0 19px 40px #6521372d;aspect-ratio:4/5}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:zoom 14s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#240c1bbd);pointer-events:none;z-index:1}
+.photo-caption{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:2;color:#fff7ec;text-shadow:0 2px 12px #1b080d;font:italic 26px/1.3 Georgia,serif;letter-spacing:1px}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.flake{position:absolute;top:-5%;left:var(--x);width:var(--s);height:var(--s);background:#ffefdb;border-radius:50%;box-shadow:0 0 9px #fff8cc;animation:fall var(--t) linear infinite;animation-delay:var(--d);opacity:.7}
+.count{margin:17px 0 0;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 20px;background:#fff9ef;border:1px solid #e5cbb6;border-radius:18px}
+.count small{display:block;color:#a17d6d;font-size:11px;margin-bottom:7px}
+.count b{font-size:19px;font-family:"Songti SC",serif;font-weight:500}
+.days{white-space:nowrap;color:#8c2940}.days strong{font:400 50px/1 Georgia,serif;font-variant-numeric:tabular-nums}.days span{font-size:14px}
+.letter{background:#fff9f1;padding:25px 20px 22px;margin-top:17px;border-radius:22px;border:1px solid #e8cfc0;text-align:center}
+.letter h2{margin:0 0 15px;font:400 27px/1.4 "Songti SC",serif;color:#7e2940}
+.letter p{font-size:16px;line-height:2.03;margin:0;color:#68454a}
+.todos{margin-top:20px;padding:20px 17px;background:#f2dfd4;border-radius:18px;text-align:left}
+.todos h3{font-size:14px;font-weight:500;color:#815544;margin:0 0 8px}
+.task{display:flex;align-items:center;gap:11px;min-height:49px;font-size:15px;line-height:1.55;cursor:pointer}
+.task+.task{border-top:1px solid #dfc4b5}
+.task input{width:20px;height:20px;accent-color:#85283e;flex:none}
+.task input:checked+span{text-decoration:line-through;color:#a1877e}
+.more{font-size:13px!important;color:#8a6b62!important;margin:8px 0 0!important;line-height:1.8!important}
+.signature{margin:26px 0 0;font:400 29px/1.5 "Songti SC",serif;color:#892941}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#love{width:100%;min-height:52px;border:0;background:linear-gradient(135deg,#9c2a47,#741a33);border-radius:15px;color:#fff6e8;margin-top:18px;box-shadow:0 7px 20px #8b29432b}
+#love:active{transform:scale(.985)}#motion{background:none;color:#94736a;border:0;min-height:44px;font-size:12px;padding:5px 12px}
+#reply{min-height:24px;font-size:14px;color:#8a2c41;margin-top:10px}
+footer{text-align:center;margin-top:19px;color:#95726a;font-size:12px;line-height:1.8}
+footer a{color:#8c2b42;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.float-heart{position:fixed;bottom:15%;left:var(--x);font-size:var(--z);color:#d44863;z-index:5;pointer-events:none;text-shadow:0 3px 12px #ffdbd6;animation:rise 2.1s ease-out forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.035)}}@keyframes fall{to{transform:translate(25px,560px);opacity:.08}}@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1}100%{opacity:0;transform:translateY(-280px) rotate(14deg) scale(1.35)}}
+.paused .hero img,.paused .flake{animation-play-state:paused!important}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ca9871;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.float-heart{display:none}}
+</style></head>
+<body><main>
+<header><div class="date">2026.12.26</div><h1>老婆 今天也很爱你</h1><p>圣诞的温暖还在<br>想把今天的拥抱也留给你</p></header>
+<div class="hero" id="hero"><img src="../../../assets/christmas-couple-20261226.jpg" alt="以我们的原始合照为参考，身穿圣诞装扮的两个人依偎在温暖的节日灯光里"><div class="snow" aria-hidden="true"></div><div class="photo-caption" lang="en">All my love, for you ♡</div></div>
+<section class="count" aria-label="见面倒计时"><div><small id="count-label">离我们见面还有</small><b>1月15日 · 上海见</b></div><div class="days"><strong id="days">20</strong><span id="unit"> 天</span></div></section>
+<section class="letter"><h2>老婆 早安</h2><p>看着我们两个人的照片<br>就忍不住想你<br>想快点回到你身边<br>牵着你的手 一起过我们的日子</p>
+<div class="todos"><h3>老公的两个小提醒</h3><label class="task"><input type="checkbox" id="meal"><span>记得给儿子订外卖</span></label><label class="task"><input type="checkbox" id="ticket"><span>记得订刘德华演唱会的票</span></label><p class="more">期待二月陪你一起去看演唱会<br>到时候我就坐在你身边</p></div>
+<p class="signature">老婆 我爱你 ♡</p><button id="love" type="button">收下老公的拥抱 ♡</button><div id="reply" aria-live="polite"></div></section>
+<footer><button type="button" id="motion" aria-pressed="false">暂停飘雪动画</button><br>老公在悉尼 想着上海的你<br><a href="../../../">← 返回我们的小心意合集</a></footer>
+</main>
+<script>
+(function(){
+var snow=document.querySelector('.snow');for(var i=0;i<28;i++){var f=document.createElement('i');f.className='flake';f.style.setProperty('--x',(i*37%100)+'%');f.style.setProperty('--s',(2+i%4)+'px');f.style.setProperty('--t',(8+i%9)+'s');f.style.setProperty('--d',(-i*1.7)+'s');snow.appendChild(f)}
+function countdown(){var n=new Date(Date.now()+8*3600000),now=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()),d=Math.round((Date.UTC(2027,0,15)-now)/86400000),el=document.getElementById('days'),unit=document.getElementById('unit');if(d>0){el.textContent=d;el.style.fontSize='';unit.textContent=' 天'}else{el.textContent=d===0?'今天见面':'见面日已到';el.style.fontSize='25px';unit.textContent='';document.getElementById('count-label').textContent='我们约好的日子'}}countdown();setInterval(countdown,60000)
+document.getElementById('love').onclick=function(){document.getElementById('reply').textContent='老公也想抱抱你 等我们见面 ♡';for(var j=0;j<16;j++){var h=document.createElement('span');h.className='float-heart';h.textContent='♥';h.style.setProperty('--x',(7+Math.random()*80)+'%');h.style.setProperty('--z',(15+Math.random()*19)+'px');h.style.animationDelay=(Math.random()*.35)+'s';document.body.appendChild(h);setTimeout(function(node){node.remove()},2600,h)}}
+var motion=document.getElementById('motion');motion.onclick=function(){var paused=document.body.classList.toggle('paused');motion.textContent=paused?'继续飘雪动画':'暂停飘雪动画';motion.setAttribute('aria-pressed',String(paused))};
+['meal','ticket'].forEach(function(id){var e=document.getElementById(id),key='xiaoxiao-20261226-'+id;try{e.checked=localStorage.getItem(key)==='1'}catch(err){}e.onchange=function(){try{localStorage.setItem(key,e.checked?'1':'0')}catch(err){}}});
+document.addEventListener('visibilitychange',countdown);
+})();
+</script></body></html>
